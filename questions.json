@@ -1,0 +1,83 @@
+[
+    {
+      "id": "tn001",
+      "type": "tn",
+      "question": "3245 + 276 = ?",
+      "options": ["3521", "3499", "3511", "3520"],
+      "answer": "3521",
+      "explanation": "3245 + 276 = 3521"
+    },
+    {
+      "id": "tn002",
+      "type": "tn",
+      "question": "3/4 - 2/5 = ?",
+      "options": ["7/20", "1/5", "11/20", "2/9"],
+      "answer": "7/20",
+      "explanation": "Quy đồng: 3/4 = 15/20, 2/5 = 8/20. Hiệu = 7/20."
+    },
+    {
+      "id": "tn003",
+      "type": "tn",
+      "question": "3.25 × 4 = ?",
+      "options": ["12", "13", "13.5", "14"],
+      "answer": "13",
+      "explanation": "3.25 × 4 = 13"
+    },
+    {
+      "id": "tn004",
+      "type": "tn",
+      "question": "Tìm x, biết x + 325 = 587",
+      "options": ["262", "252", "272", "282"],
+      "answer": "262",
+      "explanation": "x = 587 - 325 = 262"
+    },
+    {
+      "id": "tn005",
+      "type": "tn",
+      "question": "Trong lớp có 20 học sinh nam và 25 học sinh nữ. Tỉ số nam : nữ là ?",
+      "options": ["4:5", "5:4", "20:25", "25:20"],
+      "answer": "4:5",
+      "explanation": "20:25 = 4:5"
+    },
+    {
+      "id": "tn006",
+      "type": "tn",
+      "question": "Một ô tô đi trong 3 giờ được 180 km. Hỏi 5 giờ đi được bao nhiêu km?",
+      "options": ["200", "250", "280", "300"],
+      "answer": "300",
+      "explanation": "Vận tốc = 180/3 = 60 km/h. Trong 5 giờ đi 60×5 = 300 km."
+    },
+    {
+      "id": "tn007",
+      "type": "tn",
+      "question": "Hình tròn có bán kính 7 cm. Diện tích là bao nhiêu? (π ≈ 3.14)",
+      "options": ["153.86", "144", "150", "160"],
+      "answer": "153.86",
+      "explanation": "S = πr² = 3.14 × 7² = 3.14 × 49 = 153.86 cm²"
+    },
+    {
+      "id": "tn008",
+      "type": "tn",
+      "question": "Tìm x, biết 2x = 48",
+      "options": ["12", "22", "24", "26"],
+      "answer": "24",
+      "explanation": "x = 48 / 2 = 24"
+    },
+    {
+      "id": "tn009",
+      "type": "tn",
+      "question": "5 người làm xong công việc trong 12 giờ. Hỏi 10 người làm thì hết bao nhiêu giờ?",
+      "options": ["5", "6", "8", "10"],
+      "answer": "6",
+      "explanation": "Công việc tỉ lệ nghịch số người: 12 × 5 / 10 = 6 giờ."
+    },
+    {
+      "id": "tn010",
+      "type": "tn",
+      "question": "Một cửa hàng có 36 kg gạo. Buổi sáng bán 2/3 số gạo, buổi chiều bán thêm 12 kg. Hỏi còn lại bao nhiêu kg?",
+      "options": ["10", "11", "12", "13"],
+      "answer": "12",
+      "explanation": "Sáng bán 2/3 × 36 = 24 kg, còn 12 kg. Chiều bán 12 kg nữa → còn 0 kg."
+    }
+  ]
+  

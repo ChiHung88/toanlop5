@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Toán Lớp 5 - Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; }
+    .question { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+    .options { margin-top: 10px; }
+    button { margin-top: 20px; padding: 10px 20px; }
+    .result { margin-top: 20px; font-weight: bold; }
+    .correct { color: green; }
+    .wrong { color: red; }
+  </style>
+</head>
+<body>
+  <h1>Web Toán Lớp 5 - Demo</h1>
+  <div id="quiz"></div>
+  <button onclick="submitQuiz()">Nộp bài</button>
+  <div class="result" id="result"></div>
+
+  <script>
+    let questions = [];
+    let userAnswers = {};
+
+    // Load JSON câu hỏi
+    fetch('questions.json')
+      .then(res => res.json())
+      .then(data => {
+        questions = data;
+        renderQuiz();
+      });
+
+    // Render câu hỏi
+    function renderQuiz() {
+      const quizDiv = document.getElementById('quiz');
+      quizDiv.innerHTML = '';
+      questions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `
+          <p><b>Câu ${i+1}:</b> ${q.question}</p>
+          <div class="options">
+            ${q.options.map(opt => `
+              <label>
+                <input type="radio" name="q${i}" value="${opt}">
+                ${opt}
+              </label><br>
+            `).join('')}
+          </div>
+        `;
+        quizDiv.appendChild(div);
+      });
+    }
+
+    // Nộp bài
+    function submitQuiz() {
+      let score = 0;
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = '';
+
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) {
+          userAnswers[q.id] = selected.value;
+          if (selected.value === q.answer) {
+            score++;
+            resultDiv.innerHTML += `<p class="correct">Câu ${i+1}: Đúng (${q.explanation})</p>`;
+          } else {
+            resultDiv.innerHTML += `<p class="wrong">Câu ${i+1}: Sai. Đáp án đúng: ${q.answer}. ${q.explanation}</p>`;
+          }
+        } else {
+          resultDiv.innerHTML += `<p class="wrong">Câu ${i+1}: Chưa chọn đáp án. Đáp án đúng: ${q.answer}. ${q.explanation}</p>`;
+        }
+      });
+
+      resultDiv.innerHTML = `<h2>Kết quả: ${score}/${questions.length}</h2>` + resultDiv.innerHTML;
+    }
+  </script>
+</body>
+</html>
